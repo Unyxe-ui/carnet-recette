@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "titre": "Crêpes",
+    "categorie": "Dessert",
+    "temps_minutes": 30,
+    "portions": 4,
+    "ingredients": ["250 g de farine", "50 cl de lait", "3 œufs", "1 pincée de sel"],
+    "etapes": ["Mélanger la farine et les œufs.", "Ajouter le lait petit à petit.", "Cuire chaque crêpe à la poêle."],
+    "image": "https://images.unsplash.com/photo-1656057205408-4a0a62cf2dfb?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": 2,
+    "titre": "Soupe de potiron",
+    "categorie": "Entrée",
+    "temps_minutes": 45,
+    "portions": 6,
+    "ingredients": ["1,2 kg de potiron", "1 oignon", "20 cl de crème"],
+    "etapes": ["Couper le potiron et l'oignon.", "Cuire 30 minutes dans l'eau.", "Mixer avec la crème."],
+    "image": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": 3,
+    "titre": "Salade grecque",
+    "categorie": "Entrée",
+    "temps_minutes": 15,
+    "portions": 2,
+    "ingredients": ["3 tomates", "1 concombre", "150 g de feta", "Olives noires"],
+    "etapes": ["Couper les légumes en morceaux.", "Ajouter la feta et les olives."],
+    "image": "https://images.unsplash.com/photo-1778449532114-430396ada55b?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": 4,
+    "titre": "Gratin dauphinois",
+    "categorie": "Plat",
+    "temps_minutes": 80,
+    "portions": 6,
+    "ingredients": ["1 kg de pommes de terre", "50 cl de crème", "1 gousse d'ail"],
+    "etapes": ["Couper les pommes de terre en fines tranches.", "Les mettre dans un plat et verser la crème.", "Cuire 1 heure au four à 180 °C."],
+    "image": "https://images.unsplash.com/photo-1645453014403-4ad5170a386c?auto=format&fit=crop&w=1200&q=80"
+  },
+  {
+    "id": 5,
+    "titre": "Cookies au chocolat",
+    "categorie": "Dessert",
+    "temps_minutes": 27,
+    "portions": 12,
+    "ingredients": ["125 g de beurre", "100 g de sucre", "200 g de farine", "100 g de chocolat"],
+    "etapes": ["Mélanger tous les ingrédients.", "Former des petites boules.", "Cuire 12 minutes au four à 180 °C."],
+    "image": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=1200&q=80"
+  }
+]

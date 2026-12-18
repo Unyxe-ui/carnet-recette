@@ -1,0 +1,735 @@
+/* ============================================================
+   À table ! — feuille de style (thème sombre)
+   1. Couleurs et polices   2. Base            3. Boutons
+   4. En-tête               5. Accueil         6. Recherche et filtres
+   7. Liste et cartes       8. Fenêtre         9. Fiche recette
+   10. Formulaire           11. Pied de page   12. Écrans étroits
+   13. Animations
+   ============================================================ */
+
+/* 1. Couleurs et polices ------------------------------------ */
+:root {
+  color-scheme: dark;
+  --fond: #0f0e0c;
+  --fond-releve: #161513;
+  --surface: #1d1b18;
+  --surface-2: #26231f;
+  --trait: rgb(243 236 226 / 0.09);
+  --trait-fort: rgb(243 236 226 / 0.17);
+  --texte: #f3ece2;
+  --texte-doux: #a9a194;
+  --accent: #e3a55f;
+  --accent-survol: #eebb80;
+  --sur-accent: #1d1307;
+  --erreur: #f19172;
+  --entree: #9fbd8c;
+  --plat: #e39a6e;
+  --dessert: #e6c27e;
+  --rayon: 18px;
+  --police-titre: 'Fraunces Variable', Georgia, serif;
+  --police-texte: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Une couleur par catégorie, utilisée par les pastilles et les couvertures */
+[data-categorie='Entrée'] { --categorie: var(--entree); }
+[data-categorie='Plat'] { --categorie: var(--plat); }
+[data-categorie='Dessert'] { --categorie: var(--dessert); }
+
+/* 2. Base --------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Laisse de la place sous l'en-tête et la barre de recherche lors d'un saut vers un ancre */
+html { scroll-padding-top: 160px; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.6 var(--police-texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+
+/* La page ne défile plus derrière une fenêtre ouverte */
+body:has(dialog[open]) { overflow: hidden; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--sur-accent); }
+
+.conteneur { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lien-evitement {
+  position: absolute;
+  z-index: 30;
+  top: -100px;
+  left: 16px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-weight: 700;
+}
+.lien-evitement:focus { top: 16px; }
+
+/* Petit titre en capitales précédé d'un trait */
+.surtitre {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.surtitre::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+
+/* 3. Boutons ------------------------------------------------ */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.bouton-principal {
+  background: var(--accent);
+  color: var(--sur-accent);
+  box-shadow: 0 10px 30px -12px rgb(227 165 95 / 0.55);
+}
+.bouton-principal:hover:not(:disabled) { background: var(--accent-survol); transform: translateY(-1px); }
+.bouton-secondaire {
+  background: rgb(243 236 226 / 0.06);
+  color: var(--texte);
+  box-shadow: inset 0 0 0 1px var(--trait-fort);
+  backdrop-filter: blur(8px);
+}
+.bouton-secondaire:hover { background: rgb(243 236 226 / 0.12); }
+.bouton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgb(227 165 95 / 0.4);
+  text-underline-offset: 4px;
+}
+.lien:hover { text-decoration-color: currentColor; }
+
+/* 4. En-tête ------------------------------------------------ */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--trait);
+  background: rgb(15 14 12 / 0.8);
+  backdrop-filter: blur(14px);
+}
+.entete-ligne { display: flex; align-items: center; gap: 18px; height: 68px; }
+.logo { font: 600 1.55rem/1 var(--police-titre); letter-spacing: -0.03em; }
+.logo span, .pied-logo span { color: var(--accent); }
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+.mode::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0a526;
+  box-shadow: 0 0 0 4px rgb(224 165 38 / 0.15);
+}
+.mode[data-mode='partage']::before { background: #4cc38a; box-shadow: 0 0 0 4px rgb(76 195 138 / 0.15); }
+.entete .bouton { padding: 10px 18px; font-size: 14px; }
+
+/* 5. Accueil (grande photo) --------------------------------- */
+.accueil {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(80vh, 720px);
+  padding: 120px 0 64px;
+  overflow: hidden;
+}
+.accueil-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoom-lent 18s ease-out both;
+}
+/* Voile sombre pour que le texte reste lisible sur la photo */
+.accueil::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(15 14 12 / 0.95) 0%, rgb(15 14 12 / 0.75) 40%, rgb(15 14 12 / 0.25) 100%),
+    linear-gradient(0deg, var(--fond) 0%, rgb(15 14 12 / 0) 45%);
+}
+.accueil h1 {
+  max-width: 12ch;
+  margin: 18px 0 20px;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  letter-spacing: -0.035em;
+}
+.accueil h1 span { color: var(--accent); }
+.chapeau { max-width: 46ch; font-size: 1.15rem; color: rgb(243 236 226 / 0.8); }
+.accueil-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+.chiffres { display: flex; flex-wrap: wrap; gap: 14px 0; margin: 48px 0 0; padding: 0; list-style: none; }
+.chiffres li { padding: 0 28px; border-left: 1px solid var(--trait-fort); font-size: 13.5px; color: var(--texte-doux); }
+.chiffres li:first-child { padding-left: 0; border-left: 0; }
+.chiffres strong { display: block; font: 500 2rem/1.15 var(--police-titre); color: var(--texte); }
+
+/* 6. Recherche et filtres ----------------------------------- */
+.liste { padding-top: 28px; }
+
+/* La barre reste visible pendant le défilement de la liste */
+.outils {
+  position: sticky;
+  top: 80px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: rgb(29 27 24 / 0.88);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(14px);
+}
+.recherche {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--fond);
+  box-shadow: inset 0 0 0 1px var(--trait);
+  color: var(--texte-doux);
+  transition: box-shadow 0.2s;
+}
+.recherche:focus-within { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 4px rgb(227 165 95 / 0.15); }
+.recherche input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--texte);
+  outline: none;
+}
+.recherche input::placeholder { color: var(--texte-doux); }
+
+.filtres { display: flex; gap: 4px; }
+.filtres button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texte-doux);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+.filtres button:hover { background: rgb(243 236 226 / 0.06); color: var(--texte); }
+.filtres button[aria-pressed='true'] { background: var(--texte); color: var(--fond); }
+.compteur {
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgb(243 236 226 / 0.08);
+  font-size: 12px;
+  text-align: center;
+}
+.filtres button[aria-pressed='true'] .compteur { background: rgb(15 14 12 / 0.12); }
+
+/* 7. Liste et cartes ---------------------------------------- */
+.liste-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin: 48px 0 26px;
+}
+.liste-entete h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+.liste-entete h2:focus { outline: none; }
+.liste-entete p { color: var(--texte-doux); }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 44px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grille > li { animation: apparaitre 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+
+.carte { position: relative; display: flex; flex-direction: column; gap: 16px; height: 100%; }
+.carte-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+/* Fin liseré et léger dégradé en haut de la photo, pour la lisibilité de la pastille */
+.carte-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0) 35%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  pointer-events: none;
+}
+.photo { width: 100%; height: 100%; object-fit: cover; }
+.carte .photo { filter: brightness(0.9); transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s; }
+.carte:hover .photo { filter: brightness(1.02); transform: scale(1.06); }
+
+/* Pastille de catégorie posée sur la photo */
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(15 14 12 / 0.6);
+  font-size: 12.5px;
+  font-weight: 650;
+  backdrop-filter: blur(10px);
+}
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--categorie); }
+
+.carte-texte { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 0 4px; }
+.carte-categorie { display: none; }
+.carte h3 { font-size: 1.5rem; transition: color 0.2s; }
+.carte:hover h3 { color: var(--accent); }
+
+/* Le bouton du titre est étiré sur toute la carte */
+.carte-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: inherit;
+}
+.carte-lien:focus-visible { outline: none; }
+.carte-lien::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.carte:has(.carte-lien:focus-visible) .carte-photo { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.carte-infos { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--texte-doux); }
+.carte-infos span, .fiche-infos li { display: inline-flex; align-items: center; gap: 7px; }
+.carte-infos svg, .fiche-infos svg { color: var(--accent); }
+
+/* Couverture de remplacement quand une recette n'a pas de photo */
+.photo-vide {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 15% 10%, color-mix(in srgb, var(--categorie) 40%, transparent) 0%, transparent 60%),
+    radial-gradient(90% 80% at 95% 100%, color-mix(in srgb, var(--categorie) 22%, transparent) 0%, transparent 70%),
+    var(--surface-2);
+}
+.photo-vide span {
+  font: italic 400 clamp(4rem, 9vw, 6.5rem)/1 var(--police-titre);
+  color: color-mix(in srgb, var(--categorie) 75%, white);
+}
+
+/* Messages (erreur, aucun résultat) et chargement */
+.message {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 64px 24px;
+  border: 1px dashed var(--trait-fort);
+  border-radius: var(--rayon);
+  text-align: center;
+  color: var(--texte-doux);
+}
+.message-titre { font: 500 1.6rem/1.2 var(--police-titre); color: var(--texte); }
+.message .bouton { margin-top: 10px; }
+
+.squelette .carte-photo, .squelette .carte-texte span {
+  background: var(--surface);
+  animation: respirer 1.6s ease-in-out infinite;
+}
+.squelette .carte-texte span { display: block; width: 40%; height: 14px; border-radius: 999px; }
+.squelette .carte-texte span + span { width: 70%; height: 26px; }
+
+/* 8. Fenêtre ------------------------------------------------ */
+.fenetre {
+  width: min(640px, 100% - 32px);
+  max-height: min(92dvh, 980px);
+  padding: 0;
+  border: 1px solid var(--trait);
+  border-radius: 24px;
+  background: var(--fond-releve);
+  color: var(--texte);
+  box-shadow: 0 50px 120px -30px rgb(0 0 0 / 0.9);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--surface-2) transparent;
+}
+.fenetre-large { width: min(1040px, 100% - 32px); }
+.fenetre::backdrop { background: rgb(5 5 4 / 0.72); backdrop-filter: blur(6px); }
+.fenetre[open] { animation: ouvrir 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fenetre[open]::backdrop { animation: fondu 0.35s ease; }
+
+/* Barre de hauteur nulle qui garde le bouton « × » visible pendant le défilement */
+.fenetre-barre { position: sticky; top: 0; z-index: 3; display: flex; justify-content: flex-end; height: 0; }
+.fenetre-fermer {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 16px 16px 0 0;
+  padding: 0;
+  border: 1px solid var(--trait-fort);
+  border-radius: 50%;
+  background: rgb(15 14 12 / 0.65);
+  color: var(--texte);
+  font-size: 22px;
+  line-height: 1;
+  backdrop-filter: blur(10px);
+  transition: background-color 0.2s;
+}
+.fenetre-fermer:hover { background: rgb(15 14 12 / 0.9); }
+
+/* 9. Fiche recette ------------------------------------------ */
+.fiche-photo { position: relative; height: clamp(240px, 40vw, 420px); }
+/* La photo se fond dans le fond de la fenêtre */
+.fiche-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--fond-releve) 0%, rgb(22 21 19 / 0.5) 40%, rgb(22 21 19 / 0) 75%);
+}
+.fiche-titre-bloc { position: relative; z-index: 1; margin-top: -110px; padding: 0 clamp(24px, 5vw, 56px); }
+.fiche .badge { position: static; }
+.fiche-titre-bloc h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  letter-spacing: -0.03em;
+}
+.fiche-infos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fiche-infos li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--trait);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fiche-colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 56px);
+  padding: 36px clamp(24px, 5vw, 56px) 52px;
+}
+.bloc-ingredients {
+  padding: 24px 24px 12px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--trait);
+}
+.bloc-etapes { padding-top: 24px; }
+.fiche-section-titre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  margin-bottom: 12px;
+}
+.fiche h3 { font-size: 1.7rem; }
+
+/* Choix du nombre de portions */
+.portions {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fond-releve);
+  box-shadow: inset 0 0 0 1px var(--trait-fort);
+}
+.portions button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.portions button:hover:not(:disabled) { background: var(--surface-2); }
+.portions button:disabled { opacity: 0.35; cursor: not-allowed; }
+.portions output { min-width: 100px; font-size: 14px; font-weight: 700; text-align: center; }
+
+.ingredients { margin: 0; padding: 0; list-style: none; }
+.ingredients li + li { border-top: 1px solid var(--trait); }
+.ingredients label { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; cursor: pointer; }
+/* Case à cocher dessinée en CSS */
+.ingredients input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 3px 0 0;
+  border: 1.5px solid var(--trait-fort);
+  border-radius: 6px;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.ingredients input:checked { border-color: var(--accent); background: var(--accent); }
+.ingredients input:checked::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-bottom: 2px solid var(--sur-accent);
+  border-left: 2px solid var(--sur-accent);
+  rotate: -45deg;
+}
+.ingredients input:checked + span { color: var(--texte-doux); text-decoration: line-through; }
+.ingredients b { font-weight: 700; color: var(--accent); }
+.note { margin-top: 12px; font-size: 13.5px; color: var(--texte-doux); }
+
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.etapes li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  color: rgb(243 236 226 / 0.9);
+  counter-increment: etape;
+}
+.etapes li:first-child { padding-top: 6px; }
+.etapes li + li { border-top: 1px solid var(--trait); }
+/* Numéro d'étape : 01, 02, 03… */
+.etapes li::before {
+  content: counter(etape, decimal-leading-zero);
+  font: 500 1.6rem/1.1 var(--police-titre);
+  color: var(--accent);
+}
+
+/* 10. Formulaire -------------------------------------------- */
+.formulaire { display: grid; gap: 22px; padding: 40px clamp(24px, 5vw, 44px) 34px; }
+.formulaire h2 { margin-top: 12px; font-size: clamp(2.1rem, 4.5vw, 2.7rem); }
+
+.champ { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.champ > label, .champ legend { padding: 0; font-size: 14.5px; font-weight: 650; }
+.champ legend { margin-bottom: 8px; }
+.champ input, .champ textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 14px;
+  background: var(--fond);
+  color: var(--texte);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.champ input::placeholder, .champ textarea::placeholder { color: rgb(169 161 148 / 0.6); }
+.champ input:focus, .champ textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(227 165 95 / 0.15);
+}
+.champ [aria-invalid='true'] { border-color: var(--erreur); }
+.champ textarea { min-height: 130px; resize: vertical; line-height: 1.55; }
+.champ-aide, .champ-erreur { font-size: 13.5px; }
+.champ-aide { color: var(--texte-doux); }
+.champ-erreur { font-weight: 600; color: var(--erreur); }
+.champs-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Choix de la catégorie : boutons radio présentés comme des tuiles */
+.choix-categorie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.choix-categorie label { position: relative; }
+.choix-categorie input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choix-categorie label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 10px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 14px;
+  background: var(--fond);
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.choix-categorie label > span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--categorie); }
+.choix-categorie input:checked + span {
+  border-color: var(--accent);
+  background: rgb(227 165 95 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.choix-categorie input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.champ-image { display: flex; align-items: center; gap: 12px; }
+.apercu-image {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--trait-fort);
+}
+
+.alerte {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgb(241 145 114 / 0.12);
+  font-weight: 600;
+  color: var(--erreur);
+}
+.formulaire-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding-top: 6px; }
+
+/* 11. Pied de page ------------------------------------------ */
+.pied {
+  margin-top: 96px;
+  padding: 32px 0 44px;
+  border-top: 1px solid var(--trait);
+  font-size: 14px;
+  color: var(--texte-doux);
+}
+.pied .conteneur { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.pied-logo { font: 600 1.05rem var(--police-titre); color: var(--texte); }
+.pied a { color: inherit; text-underline-offset: 3px; }
+.pied a:hover { color: var(--texte); }
+
+/* 12. Écrans étroits ---------------------------------------- */
+@media (max-width: 860px) {
+  .fiche-colonnes { grid-template-columns: 1fr; }
+  .bloc-etapes { padding-top: 0; }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 200px; }
+  .conteneur { width: min(1200px, 100% - 32px); }
+  .entete-ligne { gap: 12px; height: 60px; }
+  .logo { font-size: 1.35rem; }
+  .entete .bouton { padding: 10px; }
+  .entete .bouton-texte { display: none; }
+  .accueil { min-height: 0; padding: 72px 0 44px; }
+  .accueil::before { background: linear-gradient(0deg, var(--fond) 4%, rgb(15 14 12 / 0.72) 55%, rgb(15 14 12 / 0.45) 100%); }
+  .chiffres li { padding: 0 18px; }
+  .outils { top: 68px; border-radius: 22px; }
+  .recherche { flex-basis: 100%; }
+  .filtres { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .filtres button { padding: 9px 14px; }
+  .liste-entete { margin-top: 36px; }
+
+  /* La fenêtre devient un panneau qui monte depuis le bas de l'écran */
+  .fenetre, .fenetre-large {
+    width: 100%;
+    max-width: 100%;
+    max-height: 94dvh;
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .fenetre[open] { animation-name: glisser; }
+  .fiche-titre-bloc { margin-top: -80px; }
+  .choix-categorie label > span { padding: 12px 6px; font-size: 14px; }
+  .formulaire-actions .bouton { flex: 1; }
+}
+
+/* Sur téléphone : cartes horizontales, plus de recettes visibles à l'écran */
+@media (max-width: 560px) {
+  .grille { gap: 14px; }
+  .carte { flex-direction: row; align-items: center; gap: 16px; }
+  .carte-photo { flex: none; width: 104px; aspect-ratio: 1; border-radius: 14px; }
+  .carte .badge { display: none; }
+  .carte-categorie {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--categorie);
+  }
+  .carte-texte { gap: 5px; padding: 0; }
+  .carte h3 { font-size: 1.25rem; }
+  .carte-infos { gap: 4px 14px; font-size: 13px; }
+  .carte .photo-vide span { font-size: 3rem; }
+}
+
+/* 13. Animations -------------------------------------------- */
+@keyframes apparaitre { from { opacity: 0; transform: translateY(18px); } }
+@keyframes ouvrir { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+@keyframes glisser { from { transform: translateY(100%); } }
+@keyframes fondu { from { opacity: 0; } }
+@keyframes respirer { 50% { opacity: 0.5; } }
+@keyframes zoom-lent { from { transform: scale(1.1); } }
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
